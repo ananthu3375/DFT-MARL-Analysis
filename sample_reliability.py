@@ -104,11 +104,8 @@ class ReliabilityAnalysis:
         event_B = self.events['B']
         reliability_A = self.calculate_reliability(event_A['mttr'], event_A['repair_cost'], event_A['failure_cost'])
         reliability_B = self.calculate_reliability(event_B['mttr'], event_B['repair_cost'], event_B['failure_cost'])
-        # lambda_A = (1 / event_A['mttr']) * (1 + 0.5 * (event_A['failure_cost'] / event_A['repair_cost']))
-        # lambda_B = (1 / event_B['mttr']) * (1 + 0.5 * (event_B['failure_cost'] / event_B['repair_cost']))
 
         # PS gate reliability formula
-        # reliability_PS = reliability_A + reliability_B - (reliability_A * (lambda_A / (lambda_A + lambda_B)) * reliability_B)
         reliability_PS = reliability_A * reliability_B
         self.gate_reliabilities['PS'] = reliability_PS
         return reliability_PS

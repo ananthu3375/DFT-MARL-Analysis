@@ -1,12 +1,11 @@
 import sys
 from src.parsing import Parse
 from src.game import Game
-from src.Custom_Environment.custom_envinronment.env.custom_env import CustomEnvironment
+from src.Custom_Environment.custom_environment.env.custom_env import CustomEnvironment
 
 file_path = 'model.xml'
 
 class env_creator():
-
     def create_env():
         system_obj = Parse.from_file(file_path)
         system_obj.initialize_system()

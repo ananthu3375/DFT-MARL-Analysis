@@ -8,7 +8,7 @@ class Parse:
     Simple model parse interface
     """
     def from_file(file_name):
-        file_type = file_name.split('.')[-1]                    # Gets the file_type 
+        file_type = file_name.split('.')[-1]                    # Gets the file_type
         if file_type == 'xml':                                  # If xml
             system = Parse_XML.parse_xml(file_name)             # Use xml parser
             return system
@@ -19,7 +19,7 @@ class Parse_XML():
     XML parse interface
     '''
 
-    def parse_xml(xml_file):                                   
+    def parse_xml(xml_file):
         tree = ET.parse(xml_file)
         root = tree.getroot()
 
@@ -53,4 +53,3 @@ class Parse_XML():
             system.add_precedence(precedence)
 
         return system
-    

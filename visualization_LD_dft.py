@@ -13,7 +13,7 @@ from matplotlib.animation import FuncAnimation
 import matplotlib.patches as mpatches
 import matplotlib.lines as mlines
 
-save_dir = 'HD_DFT_MARL-ddqn_analysisGraphs'
+save_dir = 'results/ld_dft'
 animation_path = os.path.join(save_dir, 'ld_fault_propagation_animation.gif')
 fig, ax = plt.subplots(figsize=(18, 12))
 

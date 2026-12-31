@@ -22,17 +22,16 @@ class Event:
                     if sum([int(obj.state) for obj in self.input]) == 0:
                         self.state = 0
                     else:
-                        self.state = 1 
+                        self.state = 1
                 elif self.gate_type == 'OR':  # If any input is != 0, then state = 0, otherwise, state = 1
                     for obj in self.input:
                         if int(obj.state) != 1:
                             self.state = 0
-                            break  
+                            break
                         else:
-                            self.state = 1           
+                            self.state = 1
                 elif self.gate_type == 'FDEP':  # FDEP gates only accepts one input precedence, must combine with and or events prior to input signal.
                     self.state = self.input[0].state
-                    # print(self.name,self.input[0].name)
                 elif self.gate_type == 'CSP':  # Cold Spare currently, only accepts 1 competitor, and 1 spare. Also the 'main' input must come first in the input list.
                     self.main_functioning = self.input[0].state  # Is main functioning?
                     self.spare_functioning = self.spare.state  # Is Spare functioning?
@@ -47,7 +46,6 @@ class Event:
                         self.using_spare = 0
 
     def event_partial_update(self, new_state):
-        
         if self.state == new_state or self.name in Event.red_visited:
             return
         else:
@@ -59,17 +57,16 @@ class Event:
                 if sum([int(obj.state) for obj in parent.input]) == 0:
                     new_state = 0
                 else:
-                    new_state = 1 
+                    new_state = 1
             elif parent.gate_type == 'OR':  # If any input is != 0, then state = 0, otherwise, state = 1
                 for obj in parent.input:
                     if int(obj.state) != 1:
                         new_state = 0
-                        break  
+                        break
                     else:
-                        new_state = 1           
+                        new_state = 1
             elif parent.gate_type == 'FDEP':  # FDEP gates only accepts one input precedence, must combine with and or events prior to input signal.
                 new_state = parent.input[0].state
-                # print(parent.name,parent.input[0].name)
             elif parent.gate_type == 'CSP':  # Cold Spare currently, only accepts 1 competitor, and 1 spare. Also the 'main' input must come first in the input list.
                 parent.main_functioning = parent.input[0].state  # Is main functioning?
                 parent.spare_functioning = parent.spare.state  # Is Spare functioning?
@@ -85,7 +82,6 @@ class Event:
             parent.event_partial_update(new_state)
 
     def event_partial_update_demo(self, new_state):
-
         if self.state == new_state or self.name in Event.blue_visited:
             return
         else:
@@ -98,20 +94,19 @@ class Event:
                 if sum([int(obj.state) for obj in parent.input]) == 0:
                     new_state = 0
                 else:
-                    new_state = 1 
+                    new_state = 1
             elif parent.gate_type == 'OR':  # If any input is != 0, then state = 0, otherwise, state = 1
                 for obj in parent.input:
                     if int(obj.state) != 1:
                         new_state = 0
-                        break  
+                        break
                     else:
-                        new_state = 1           
+                        new_state = 1
             elif parent.gate_type == 'FDEP':  # FDEP gates only accepts one input precedence, must combine with and or events prior to input signal.
                 new_state = parent.input[0].state
-                # print(parent.name,parent.input[0].name)
             elif parent.gate_type == 'CSP':  # Cold Spare currently, only accepts 1 competitor, and 1 spare. Also the 'main' input must come first in the input list.
                 parent.main_functioning = parent.input[0].state # Is main functioning?
-                parent.spare_functioning = parent.spare.state # Is Spare functioning?     
+                parent.spare_functioning = parent.spare.state # Is Spare functioning?
                 if parent.main_functioning == 1:
                     new_state = 1
                     parent.using_spare = 0
@@ -133,10 +128,10 @@ class BasicEvent(Event):
         self.failure_cost = int(failure_cost)
         self.repairing = 0
         self.remaining_time_to_repair = 0
-    
+
     def get_repair_status(self):
         return self.repairing
-    
+
     def red_action(self):
         """activate basic event"""
         # Check for conditional dependencies
@@ -184,7 +179,7 @@ class No_Action(Event):
     visited = []
     def __init__(self, name):
         Event.__init__(self, name, 'No Action')
-        
+
     def red_action(self):
         'skip turn'
         return No_Action.count
