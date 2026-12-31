@@ -158,4 +158,4 @@ Publications from the same research group on this topic:
 
 ## License
 
-No open-source license has been added yet. Please contact me before reusing the code or the report.
+This repository is shared as a portfolio and research project. It has no open-source license, so please ask before reusing the code or the report.
